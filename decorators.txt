@@ -1,0 +1,66 @@
+Decorators
+1.Create a decorator named hello_decorator that prints 
+"Hello, world!" before and after executing a function.
+
+def hello_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Hello, world! (Before)")
+        result = func(*args, **kwargs)
+        print("Hello, world! (After)")
+        return result
+    return wrapper
+
+
+# Example usage
+@hello_decorator
+def greet():
+    print("Inside function")
+
+greet()
+
+2.Develop a decorator called timer_decorator that calculates and prints the execution 
+time of a given function.
+
+import time
+
+def timer_decorator(func):
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        
+        result = func(*args, **kwargs)
+        
+        end_time = time.time()
+        print(f"Execution time: {end_time - start_time:.6f} seconds")
+        
+        return result
+    return wrapper
+
+
+# Example usage
+@timer_decorator
+def slow_function():
+    time.sleep(2)
+
+slow_function()
+
+3.Build a decorator named debug_decorator that
+prints the input arguments and the return value of a function for debugging purposes.
+
+def debug_decorator(func):
+    def wrapper(*args, **kwargs):
+        print(f"Function name: {func.__name__}")
+        print(f"Arguments: args={args}, kwargs={kwargs}")
+        
+        result = func(*args, **kwargs)
+        
+        print(f"Returned value: {result}")
+        return result
+    return wrapper
+
+
+# Example usage
+@debug_decorator
+def add(a, b):
+    return a + b
+
+add(5, 3)
